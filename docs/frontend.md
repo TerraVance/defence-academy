@@ -67,10 +67,11 @@ app/
 components/
   site-header.tsx
   hero.tsx
-  hero-slider.tsx            client, three captioned photographs
-  proof-strip.tsx
-  academy-section.tsx
-  course-list.tsx            course widgets, includes next batch
+  hero-slider.tsx            client, framed BMDA cadet & campus carousel
+  pathways-strip.tsx         10 officer & national entry path badges
+  academy-section.tsx        academy story, campus building, 6 training pillars
+  course-list.tsx            course dossier cards with emblem + prefilled Enquire
+  ground-spirit.tsx          deep-navy ground drill & sports photo band
   faculty-list.tsx
   results.tsx
   enquiry-steps.tsx
@@ -104,46 +105,50 @@ The design document is the source for colour, type, and arrangement. The fronten
 
 | CSS variable | Value | Used for |
 | --- | --- | --- |
-| `--page` | `#F2F5FA` | Page background, cool gray |
-| `--surface` | `#FFFFFF` | Header, course sheet, enquiry panel |
-| `--navy` | `#0B2655` | Headlines, body, type on a gold button |
-| `--soft` | `#3E4E6E` | Support lines, footer meta |
+| `--page` | `#F2F5FA` | Light band background, cool gray |
+| `--surface` | `#FFFFFF` | Header, pathway cards, course sheets, enquiry panel |
+| `--navy` | `#0B2655` | Deep-navy band, card headers, body text, type on a gold button |
+| `--navy-deep` | `#07193A` | Hero and footer full-bleed background |
+| `--soft` | `#3E4E6E` | Support lines, secondary text |
 | `--blue` | `#0E5AA7` | Labels, text links, focus ring |
-| `--gold` | `#E0B03A` | The header Enquire button. A slow sheen crosses it. Still gold when motion is reduced |
+| `--sky` | `#87CEFA` | Subtle command-grid hairlines |
+| `--gold` | `#E0B03A` | Header Enquire & panel Send buttons, border accents |
+| `--brass` | `#FFD700` | Course emblems |
 | `--line` | `#D5DEEA` | Hairlines |
 | `--danger` | `#8E2F2F` | The error sentence under a field |
 
-Body copy uses `--navy` on `--page` or `--surface`. On the public page, gold is the header Enquire control only: a base of `#E0B03A` with a light band moving across it about every 4.5 seconds. The header rule and the top edge of a sheet are navy. Paragraphs stay in navy. `prefers-reduced-motion` stops the sheen and leaves the still gold.
+Body copy uses `--navy` on `--page` or `--surface`. On the public page, gold buttons stay on the header Enquire control and panel Send: a base of `#E0B03A` with a light band moving across it about every 4.5 seconds. `prefers-reduced-motion` stops the sheen and hero slide zoom.
 
 Type:
 
 | Role | Face | Size |
 | --- | --- | --- |
-| Hero | Source Sans 3, weight 700 | 40px on a phone, 64px on a wide screen |
-| Section title | Source Sans 3, weight 700 | 28px |
+| Hero | Barlow Condensed, weight 800 | 46px on a phone, 66px on a wide screen |
+| Section title | Barlow Condensed, weight 700 | 32px–42px |
 | Body, forms, admin | Source Sans 3 | 17px body, 16px minimum everywhere |
-| Labels and buttons | Source Sans 3, weight 700 | 16px |
+| Labels and buttons | Source Sans 3, weight 700 | 14px–16px |
 
-Line height for paragraphs is 1.5. The academy column is `max-width: 65ch`. Spacing is the 8px scale: 8, 16, 24, 32, 48, 64, 96. Corners are square. Sections are separated with a 1px `--line` rule. Shadows are not part of this theme.
+Line height for paragraphs is 1.5. The academy column is `max-width: 65ch`. Spacing is the 8px scale: 8, 16, 24, 32, 48, 64, 96. Corners are square. Sections alternate cleanly between `--navy-deep`/`--navy` command bands and `--page`/`--surface` reading bands with 1px `--line` borders.
 
-`next/font` sets `--font-sans` on the root. Headlines, the enquiry panel, the body, and every admin screen use that one face. The header also shows the crest from `product/BMDA Logo.png`.
+`next/font` sets `--font-source` (`--font-sans`) and `--font-barlow` (`--font-display`) on the root. Admin screens stay on `Source Sans 3`. The header shows the transparent crest badge from `public/images/bmda-logo-badge.png`.
 
 ### Page arrangement
 
-The public page is one column of regions, in this order, each with an `id` the header can scroll to:
+The public page alternates full-bleed command and light bands in this order:
 
-1. `header` — sticky, white, with the BMDA crest and the academy name at the left, and a 2px navy rule along the bottom. Enquire here is the only gold button on the public page. A phone number is a `tel:` link next to it when the academy has supplied one. From 960px, Exams, Facilities, Gallery, Videos, About, and Courses are text links. Below that, the same links sit on a row under the bar.
-2. `hero` — on a wide screen the words stay left and the photograph covers the right side of the viewport, full height, out to the screen edge. The left of that photograph blurs and fades into the page colour so the headline stays readable. On a phone the photograph is full width above the words and fades at the bottom. Slides are the academy, a class, and the owner, each with a caption. Arrows, dots, and a slow automatic advance. The headline is “One preparation. A lifetime of command.” Then one support line and a text link, “Know about the exams”, which opens `/exams`. The enquiry form is not in the hero.
-3. `proof` — up to three facts, each a value and a label in the body face. No counting animation. A blank fact is omitted. If all three are blank, the strip is omitted.
-4. `academy` — small sans label “The academy”, then the about text in the narrow measure, one paragraph per block. The copy is who BMDA is, the pamphlet paths, the five preparation lines, and the campus address.
-5. `courses` — a grid of widgets, two columns from 720px and one below. Each widget is name, then four facts (who can join, written exam, apply by, official exam fee), the outline, and a text link to `/exams`. The fee is the exam’s fee. The widget has no Enquire button.
-6. `faculty` — one person per row: name, role, credential. Same hairline as courses.
-7. `results` — at most three. Name, exam, one sentence.
-8. `how-it-works` — three steps. Stacked on a phone, in a row from 720px.
-9. `questions` — five items. Question, then a short answer.
-10. `footer` — phone, email, city, and text links to Exams, Facilities, Gallery, and Videos. No Enquire control.
+1. `header` — sticky, white with a 3px navy top border, transparent BMDA crest and academy name on the left, nav links from `960px` (wrapping below header on smaller screens), tap-to-call phone badge, and the gold Enquire button.
+2. `hero` — full-bleed deep-navy (`#07193A`) command stage with subtle coordinate grid and jet accent. Left column has the tri-service badge, condensed uppercase promise (“One preparation. A lifetime of command.”), supporting line, “Explore 2027 Exams” action, `tel:` link, and up to three proof cards. Right column displays `HeroSlider` with real BMDA cadet, tri-service, flag ceremony, campus, and sports photos.
+3. `pathways` — 10 officer and science entry paths (`NDA`, `NDA-NA`, `SPI / GSPI`, `CME / TES`, `AFMC`, `IMU-CET`, `Merchant Navy`, `ICAR`, `NEST`, `NISER`) with extracted gold emblems linking to `/exams`.
+4. `academy` — two-column layout: left holds the about copy (`65ch`) and campus building card; right shows the six illustrated training pillars linking to `/facilities`.
+5. `courses` — two-column dossier widgets from `760px`: navy header with course emblem, four exam facts, outline, `/exams` link, and an `Enquire about <course>` button opening the panel pre-selected to that course.
+6. `ground-spirit` — full-bleed deep-navy band showing real BMDA ceremony and athletics photographs linking to `/gallery`.
+7. `faculty` — two-column cards from `720px`: role, name, credential.
+8. `results` — up to three quote cards with a gold top border.
+9. `how-it-works` — three numbered steps (`01`–`03`) in a row from `720px`, plus a button opening the enquiry panel.
+10. `questions` — five accordion items.
+11. `footer` — deep-navy footer with BMDA crest, address, phone, email, city, and links to Exams, Facilities, Gallery, Videos, About, and Courses. No Enquire control.
 
-`/exams` is one column of exam sections, with a jump list under the title. `/facilities` is a grid of the pamphlet lines, then the campus address. `/gallery` is a grid of captioned photographs. `/videos` plays a file with controls when `lib/videos.ts` has one, and otherwise shows a still and says no film has been added.
+`/exams`, `/facilities`, `/gallery`, and `/videos` each open with a matching full-bleed deep-navy header band followed by their structured content.
 
 Direction B or C, when chosen, changes this file and `course-list.tsx` only:
 

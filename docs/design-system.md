@@ -53,21 +53,23 @@ Phone                          Wide screen
 
 | Region | Arrangement |
 | --- | --- |
-| Header | Sticky, white. The BMDA crest sits at the left, with the name “Bwales Maritime & Defence Academy” beside it. On a phone the name shortens to BMDA so Enquire stays on one line, and Exams, Facilities, Gallery, Videos, About, and Courses sit on a row under the bar. Enquire in the header is the only gold button on the public page. A phone number is a `tel:` link beside it when the academy has supplied one. The guides do not include that number, so the sample leaves it out. On a wide screen those six links sit in the header. About and Courses scroll to those sections on the home page. Exams, Facilities, Gallery, and Videos are their own pages. A navy rule runs under the header. |
-| Hero | First screen, two parts. The words stay left. The promise is “One preparation. A lifetime of command.” Then one supporting line, a text link “Know about the exams” that opens the exam page, and up to three proof facts with no counting animation. On a wide screen the photograph covers the right side of the viewport, full height of the hero and out to the screen edge. It is sharp on the right and blurs, then fades into the page colour, toward the left, so the headline stays readable. On a phone the photograph is full width above the words and fades into the page at the bottom. Slides are the academy, a class, and the owner, each with a short caption. Arrows and dots move the slides. They also advance on their own every few seconds and pause while the pointer is over them. The enquiry form stays in the panel. |
-| Academy | A short column, about 65 characters wide. It states who BMDA is, the paths named on the admissions pamphlet, the five lines of preparation (faculty, test series, physical fitness and SSB, hostel, career guidance), and the campus address. |
-| Courses | Published courses only, in the admin’s sort order, as widgets. Two widgets sit side by side on a wide screen, and one on a phone. Each widget is a white sheet with a navy top edge. Inside it: the course name, four facts (who can join, the written exam, the application deadline, and the official exam fee), a short outline, and a text link to the full exam. The printed amount is the exam’s fee, not the academy’s. The sheet has no Enquire button. The visitor chooses the course on the first screen of the panel. |
-| Exams | One page, `/exams`. Every path in the guides checked on 8 December 2026, each with who can join, the dates, the fee, the paper, and the next step. A jump list sits under the title. |
-| Facilities | One page, `/facilities`. The five lines from the admissions pamphlet, then the campus address and the pamphlet phone. |
-| Gallery | One page, `/gallery`. The same photographs as the hero, with captions. A sample is labelled as a sample. |
-| Videos | One page, `/videos`. A film with controls when a file exists. Until then, a still and a line that no film has been added. |
-| Faculty | One person per row: name, role, and one line of credential. No portraits unless the photograph is of that person. |
-| Results | At most three. Each is a name, the exam, and one sentence. No star ratings. |
-| How enquiry works | Three steps in a row on a wide screen, stacked on a phone: send details, the academy checks age and subjects, the student applies before the date. |
-| Questions | Five questions and short answers. They cover who can join, what the fee on the card is, that a seat is not guaranteed, where the academy is, and when staff call back. |
-| Footer | Phone, email, city, and text links to Exams, Facilities, Gallery, and Videos. No second Enquire control. |
+| Header | Sticky, white with a 3px deep-navy top bar. The transparent BMDA crest sits at the left, with “Bwales Maritime & Defence Academy” and “Chhatrapati Sambhajinagar · Maharashtra” beside it. On a phone the name shortens to BMDA so Enquire stays on one line, and Exams, Facilities, Gallery, Videos, About, and Courses sit on a row under the bar. Enquire in the header is the signature shimmering gold button. A `tel:` link (`+91 87666 43012` fallback) sits beside it. |
+| Hero | Full-bleed deep-navy (`#07193A`) command stage with subtle coordinate grid lines and a jet silhouette accent. Left side carries the tri-service badge, condensed uppercase headline (“One preparation. A lifetime of command.”), supporting line, “Explore 2027 Exams” action, call link, and up to three proof facts in dark-glass brass-topped cards with no counting animation. Right side displays the framed `HeroSlider` showcasing real BMDA cadet parade, tri-service cadets, flag ceremony, campus building, and sports photos with corner reticle markers, captions, and slide controls. |
+| Pathways | Full-width surface strip displaying all 10 officer and science entry pathways (NDA, NDA-NA, SPI/GSPI, CME/TES, AFMC, IMU-CET, Merchant Navy, ICAR, NEST, NISER) with gold course emblems in navy badges linking to `/exams`. |
+| Academy | Two-column layout: left holds the academy copy in a `65ch` measure plus the Satara Parisar campus building card and helpline; right lists the six illustrated training pillars (faculty, test series, physical fitness & SSB, disciplined environment, hostel, career guidance). |
+| Courses | Published courses only, in the admin’s sort order, as dossier cards (two per row from `760px`). Each card has a deep-navy header bar with its matching gold course emblem, four exam facts (`who can join`, `written exam`, `apply by`, `official exam fee`), the outline, a link to `/exams`, and a navy `Enquire about <course>` button that pre-selects the course in the enquiry panel. |
+| Ground Spirit | Full-bleed deep-navy (`#0B2655`) strip highlighting real BMDA flag ceremony, physical training, and outdoor sports photographs linking to `/gallery`. |
+| Exams | One page, `/exams`. Deep-navy header with quick jump pills and course emblems; every 2027 path in the guides with facts and detail blocks. |
+| Facilities | One page, `/facilities`. Deep-navy header, the six illustrated pamphlet pillars, and the campus building card with address and phone. |
+| Gallery | One page, `/gallery`. Real BMDA archive photographs of the Independence Day parade, tri-service cadets, flag ceremony, campus, and sports. |
+| Videos | One page, `/videos`. A film with controls when a file exists; otherwise the BMDA parade still and a link to `/gallery`. |
+| Faculty | Two-column cards from `720px`: role, name, and one line of credential. |
+| Results | Up to three quote cards with a gold top rule: quote, student name, and exam. No star ratings. |
+| How enquiry works | Three numbered steps (`01`–`03`) in a row from `720px` with an action to open the enquiry panel. |
+| Questions | Five accordion items with `+`/`−` toggle indicators. |
+| Footer | Deep-navy (`#07193A`) footer with gold top rule, BMDA crest, motto, campus address, phone, email, and links to Exams, Facilities, Gallery, Videos, About, and Courses. No Enquire control. |
 | Enquiry panel | Fixed. Bottom edge on a phone, bottom-right on a wide screen. Two screens, then success. Screen one is name, mobile, and course. Screen two is email, an optional note, the purpose line, and Send. |
-| Admin | Same colours and type as the public page, used more densely. No hero. A short left navigation: Enquiries, Courses, Academy. The work sits in one column. Sign-in is a single panel in the centre of an otherwise empty page. |
+| Admin | Same tokens as the public page, used densely with `Source Sans 3`. No hero. Left navigation: Enquiries, Courses, Academy. Sign-in is a single panel in the centre. |
 
 Shared rules:
 
@@ -80,22 +82,23 @@ Shared rules:
 
 ## Build theme — BMDA
 
-The academy name is Bwales Maritime & Defence Academy. The header uses the crest file, not a redraw. The crest is navy on white, so it sits on the white header.
+The academy name is Bwales Maritime & Defence Academy. The header uses the transparent BMDA crest badge (`public/images/bmda-logo-badge.png`).
 
-The brand sheet does not name a typeface. The page uses Source Sans 3 for headlines and body, because the sheet itself is a bold sans, and one face stays readable on a phone.
+Display headlines use `Barlow Condensed` (600, 700, 800) for military-academy authority; body copy, forms, and admin screens use `Source Sans 3` (400, 600, 700).
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| Deep Navy | `#0B2655` | Headlines, body, type on a gold button |
+| Deep Navy | `#0B2655` | Command bands, card headers, body text on light surfaces, type on gold buttons |
+| Command Navy | `#07193A` | Hero and footer full-bleed backgrounds |
 | Royal Blue | `#0E5AA7` | Labels, text links, focus ring |
-| Gold | `#E0B03A` | The header Enquire button only. A pale highlight travels across it. Navy type sits on it |
-| White | `#FFFFFF` | Header, course sheets, enquiry panel |
-| Cool Gray | `#F2F5FA` | Page background |
-| Sky Blue | `#87CEFA` | A supporting wash only, never body text |
-| Hairline | `#D5DEEA` | Rules between sections. Mixed from navy on white so the sheets separate |
+| Sky Blue | `#87CEFA` | Subtle command-grid hairlines only |
+| Gold / Brass | `#E0B03A` / `#FFD700` | Header Enquire & Send buttons, course emblems, hairline accents |
+| White | `#FFFFFF` | Header, pathway cards, course interiors, enquiry panel |
+| Cool Gray | `#F2F5FA` | Light section background |
+| Hairline | `#D5DEEA` | Rules and card borders |
 | Danger | `#8E2F2F` | Form errors only |
 
-The brand sheet pairs navy and white for the institution, and navy and gold for an action. A full-width gold bar, a gold edge on every sheet, or a gold Enquire button on every course makes the page look like the palette poster. Gold stays on the header Enquire button. Body text stays navy on white or cool gray.
+The brand sheet pairs deep navy and white for institutional authority, and navy and gold for key actions. Gold buttons remain limited to the header Enquire button and panel Send control.
 
 ## Direction A — Prospectus
 

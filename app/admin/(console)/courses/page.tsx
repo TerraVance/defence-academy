@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { listCourses } from "@/lib/content";
 
@@ -9,17 +10,17 @@ export default async function CoursesPage() {
     <main>
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-[28px] font-bold">Courses</h1>
-        <a href="/admin/courses/new" className="btn-gold no-underline">
+        <Link href="/admin/courses/new" className="btn-gold no-underline">
           New course
-        </a>
+        </Link>
       </div>
       <div className="mt-6">
         {rows.length === 0 ? <p className="text-soft">No courses yet.</p> : null}
         {rows.map((course) => (
-          <a key={course.id} href={`/admin/courses/${course.id}`} className="block border-t border-line py-4 text-navy no-underline">
+          <Link key={course.id} href={`/admin/courses/${course.id}`} className="block border-t border-line py-4 text-navy no-underline">
             <strong>{course.name}</strong>
             <span className="ml-3 text-soft">{course.published ? "Published" : "Hidden"}</span>
-          </a>
+          </Link>
         ))}
       </div>
     </main>

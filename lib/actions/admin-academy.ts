@@ -4,7 +4,7 @@ import { eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { type ActionResult } from "@/lib/action-result";
 import { getSession } from "@/lib/auth";
-import { db, withTransaction } from "@/lib/db";
+import { withTransaction } from "@/lib/db";
 import { academyProfile, faqs, faculty, testimonials } from "@/drizzle/schema";
 import { academySchema } from "@/lib/validations/academy";
 import { firstIssue } from "@/lib/validations/enquiry";

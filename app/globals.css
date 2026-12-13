@@ -4,9 +4,12 @@
   --page: #f2f5fa;
   --surface: #ffffff;
   --navy: #0b2655;
+  --navy-deep: #07193a;
   --soft: #3e4e6e;
   --blue: #0e5aa7;
+  --sky: #87cefa;
   --gold: #e0b03a;
+  --brass: #ffd700;
   --line: #d5deea;
   --danger: #8e2f2f;
 }
@@ -15,12 +18,16 @@
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
   --color-soft: var(--soft);
   --color-blue: var(--blue);
+  --color-sky: var(--sky);
   --color-gold: var(--gold);
+  --color-brass: var(--brass);
   --color-line: var(--line);
   --color-danger: var(--danger);
   --font-sans: var(--font-source), sans-serif;
+  --font-display: var(--font-barlow), var(--font-source), sans-serif;
 }
 
 html {
@@ -32,11 +39,23 @@ body {
   color: var(--navy);
   font-size: 17px;
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.bg-command-grid {
+  background-image:
+    linear-gradient(to right, rgba(135, 206, 250, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(135, 206, 250, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .btn-gold {
@@ -72,6 +91,19 @@ body {
   }
 }
 
+@keyframes hero-drift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-slide-zoom {
+  animation: hero-drift 10s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -79,6 +111,9 @@ body {
   .btn-gold {
     animation: none;
     background-image: none;
+  }
+  .hero-slide-zoom {
+    animation: none;
   }
 }
 

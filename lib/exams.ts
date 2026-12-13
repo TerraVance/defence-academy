@@ -214,6 +214,59 @@ export function examHrefForCourse(name: string): string {
   const label = name.toLowerCase();
   if (label.includes("spi")) return "/exams#spi";
   if (label.includes("nda") || label.includes("naval")) return "/exams#nda";
+  if (label.includes("cme") || label.includes("tes")) return "/exams#cme";
+  if (label.includes("afmc") || label.includes("neet")) return "/exams#afmc";
+  if (label.includes("icar") || label.includes("cuet")) return "/exams#icar";
+  if (label.includes("nest") || label.includes("niser")) return "/exams#nest";
   if (label.includes("merchant") || label.includes("imu")) return "/exams#imu";
   return "/exams";
 }
+
+export function examIconForId(id: string): string {
+  switch (id) {
+    case "spi":
+      return "/images/courses/spi.png";
+    case "nda":
+      return "/images/courses/nda.png";
+    case "cme":
+      return "/images/courses/cme.png";
+    case "afmc":
+      return "/images/courses/afmc.png";
+    case "icar":
+      return "/images/courses/icar.png";
+    case "nest":
+      return "/images/courses/nest.png";
+    case "imu":
+      return "/images/courses/merchant-navy-gold.png";
+    default:
+      return "/images/courses/nda.png";
+  }
+}
+
+export function examIconForCourse(name: string): string {
+  const label = name.toLowerCase();
+  if (label.includes("spi")) return "/images/courses/spi.png";
+  if (label.includes("nda-na") || label.includes("naval")) return "/images/courses/nda-na.png";
+  if (label.includes("nda")) return "/images/courses/nda.png";
+  if (label.includes("cme") || label.includes("tes")) return "/images/courses/cme.png";
+  if (label.includes("afmc") || label.includes("neet")) return "/images/courses/afmc.png";
+  if (label.includes("icar")) return "/images/courses/icar.png";
+  if (label.includes("niser")) return "/images/courses/niser.png";
+  if (label.includes("nest")) return "/images/courses/nest.png";
+  if (label.includes("merchant")) return "/images/courses/merchant-navy-gold.png";
+  if (label.includes("imu")) return "/images/courses/imu.png";
+  return "/images/courses/nda.png";
+}
+
+export const coursePathways = [
+  { code: "NDA", label: "National Defence Academy", href: "/exams#nda", icon: "/images/courses/nda.png" },
+  { code: "NDA-NA", label: "Naval Academy (10+2)", href: "/exams#nda", icon: "/images/courses/nda-na.png" },
+  { code: "SPI / GSPI", label: "Services Preparatory Inst.", href: "/exams#spi", icon: "/images/courses/spi.png" },
+  { code: "CME / TES", label: "Army Technical Entry", href: "/exams#cme", icon: "/images/courses/cme.png" },
+  { code: "AFMC", label: "Armed Forces Medical", href: "/exams#afmc", icon: "/images/courses/afmc.png" },
+  { code: "IMU-CET", label: "Indian Maritime Univ.", href: "/exams#imu", icon: "/images/courses/imu.png" },
+  { code: "Merchant Navy", label: "Deck & Marine Engg.", href: "/exams#imu", icon: "/images/courses/merchant-navy-gold.png" },
+  { code: "ICAR", label: "Agricultural Research", href: "/exams#icar", icon: "/images/courses/icar.png" },
+  { code: "NEST", label: "National Entrance Screen", href: "/exams#nest", icon: "/images/courses/nest.png" },
+  { code: "NISER", label: "Science Ed. & Research", href: "/exams#nest", icon: "/images/courses/niser.png" },
+] as const;

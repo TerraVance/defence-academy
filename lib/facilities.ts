@@ -9,26 +9,39 @@ export const campus = {
 
 export const facilities = [
   {
-    name: "Hostel and accommodation",
+    name: "Experienced & Skilled Faculty",
+    icon: "/images/pillars/faculty.png",
     detail:
-      "Students can stay at the academy while they prepare. The admissions pamphlet names hostel and accommodation as part of BMDA.",
+      "Classes are led by BMDA's dedicated subject faculty covering Mathematics, GAT, Science, and interview communication.",
   },
   {
-    name: "Physical fitness and SSB preparation",
+    name: "Regular Test Series & Evaluation",
+    icon: "/images/pillars/test-series.png",
     detail:
-      "Training includes physical fitness and practice for the Services Selection Board, alongside the written subjects.",
+      "Weekly OMR and written tests modeled on UPSC NDA and SPI patterns, followed by one-on-one paper review.",
   },
   {
-    name: "Regular test series",
-    detail: "Students sit regular tests, and the academy goes through the results with them.",
-  },
-  {
-    name: "Faculty",
-    detail: "Classes are taken by the academy’s own teachers. Each person on the home page is named with a role and one credential.",
-  },
-  {
-    name: "Career guidance",
+    name: "Physical Fitness & SSB Preparation",
+    icon: "/images/pillars/fitness-ssb.png",
     detail:
-      "Staff help a family match the student’s class and subjects to a path: after class 10, SPI or GSPI; after class 12, NDA, the Naval Academy, or the Merchant Navy, and the other exams on the exam page when they fit.",
+      "Morning PT, ground endurance, sports, and Services Selection Board task readiness alongside classroom academics.",
+  },
+  {
+    name: "Disciplined & Student-Focused Culture",
+    icon: "/images/pillars/discipline.png",
+    detail:
+      "Structured daily routine, dress discipline, and personal mentorship tailored for defence and maritime aspirants.",
+  },
+  {
+    name: "Hostel & Accommodation Facility",
+    icon: "/images/pillars/hostel.png",
+    detail:
+      "Residential accommodation at the academy so outstation students stay focused inside a disciplined study environment.",
+  },
+  {
+    name: "Career Guidance & Support",
+    icon: "/images/pillars/career-guidance.png",
+    detail:
+      "End-to-end eligibility checks and form guidance across SPI/GSPI after Class 10 and NDA, TES, AFMC, or IMU-CET after Class 12.",
   },
 ];
