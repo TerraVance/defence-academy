@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bwales Maritime &amp; Defence Academy — sample page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page: #f2f5fa;
+      --surface: #ffffff;
+      --navy: #0b2655;
+      --blue: #0e5aa7;
+      --gold: #e0b03a;
+      --soft: #3e4e6e;
+      --line: #d5deea;
+      --danger: #8e2f2f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--navy);
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 2px solid var(--navy);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-height: 80px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); min-width: 0; }
+    .brand img { width: 64px; height: 64px; flex: none; }
+    .name { font-weight: 700; font-size: 16px; line-height: 1.15; }
+    .name-short { display: none; }
+    nav { display: flex; gap: 20px; margin-left: 12px; }
+    nav a { text-decoration: none; }
+    .bar-end { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+    .phone { text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .btn {
+      background-color: var(--gold);
+      background-image: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 248, 214, 0.85) 48%,
+        rgba(255, 255, 255, 0) 62%
+      );
+      background-size: 220% 100%;
+      background-repeat: no-repeat;
+      animation: gold-sheen 4.5s ease-in-out infinite;
+      color: var(--navy);
+      font-weight: 700;
+      border: 0;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+    @keyframes gold-sheen {
+      0%, 100% { background-position: 120% 0; }
+      50% { background-position: -20% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { animation: none; background-image: none; }
+    }
+    .btn.link {
+      background: transparent;
+      background-image: none;
+      animation: none;
+      color: var(--blue);
+      padding: 0;
+      border-bottom: 1px solid var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0 32px;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1.05;
+      margin: 0 0 16px;
+    }
+    .support { color: var(--soft); margin: 0 0 20px; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 32px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .facts strong { display: block; font-size: 22px; font-weight: 600; }
+    .facts span { color: var(--soft); }
+    .slider { position: relative; background: #ddd; min-height: 320px; }
+    .slide {
+      display: none;
+      margin: 0;
+    }
+    .slide.active { display: block; }
+    .slide img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .slide figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 18px;
+      background: linear-gradient(transparent, rgba(26, 24, 20, 0.72));
+      color: #fbf8f2;
+    }
+    .slide figcaption small { display: block; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+    .slider-ui {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+    }
+    .slider-ui button, .dots button {
+      background: var(--surface);
+      border: 0;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+    }
+    .dots {
+      position: absolute;
+      left: 12px;
+      bottom: 64px;
+      display: flex;
+      gap: 8px;
+    }
+    .dots button { width: 10px; height: 10px; padding: 0; border-radius: 0; background: rgba(251, 248, 242, 0.55); }
+    .dots button[aria-current="true"] { background: var(--navy); }
+    section { padding: 28px 0; scroll-margin-top: 88px; }
+    .label {
+      color: var(--blue);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .measure { max-width: 65ch; }
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .course {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .course h3 { margin: 0; font-size: 32px; font-weight: 700; }
+    .facts-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      margin: 0;
+    }
+    .facts-mini div { margin: 0; }
+    .facts-mini dt {
+      color: var(--blue);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .facts-mini dd { margin: 2px 0 0; }
+    .course p { margin: 0; color: var(--soft); }
+    .course .btn { align-self: start; margin-top: auto; }
+    .meta { color: var(--soft); margin: 4px 0 0; }
+    .person { padding: 16px 0; border-top: 1px solid var(--line); }
+    .person strong { font-size: 26px; font-weight: 700; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .steps span { font-size: 32px; font-weight: 700; color: var(--blue); }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details summary { cursor: pointer; font-weight: 600; }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      align-items: center;
+      padding: 28px 0 96px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+    }
+    .dock { display: none; }
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 24, 20, 0.4);
+      z-index: 40;
+    }
+    .scrim[hidden], .panel[hidden] { display: none; }
+    .panel {
+      position: fixed;
+      z-index: 50;
+      right: 20px;
+      bottom: 20px;
+      width: min(400px, calc(100% - 24px));
+      background: var(--surface);
+      border-top: 3px solid var(--navy);
+      padding: 18px 18px 20px;
+      box-shadow: 0 16px 40px rgba(26, 24, 20, 0.12);
+    }
+    .panel header { position: static; background: transparent; border: 0; display: flex; justify-content: space-between; align-items: center; }
+    .panel h2 { font-size: 28px; font-weight: 700; margin: 0; }
+    .x { background: none; border: 0; font-size: 28px; cursor: pointer; line-height: 1; }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .purpose { color: var(--soft); font-size: 15px; }
+    .err { color: var(--danger); min-height: 1.4em; margin: 8px 0 0; }
+    .panel .btn { width: 100%; margin-top: 16px; }
+    .step-no { color: var(--soft); text-align: center; margin: 8px 0 0; }
+    .back { background: none; border: 0; padding: 0; margin-top: 10px; cursor: pointer; color: var(--blue); border-bottom: 1px solid var(--blue); font-weight: 700; }
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .brand img { width: 48px; height: 48px; }
+      .name-full { display: none; }
+      .name-short { display: inline; font-size: 18px; }
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .slider { order: -1; }
+      .slide img { height: 240px; }
+      .facts, .steps, .course-grid { grid-template-columns: 1fr; }
+      .dock {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+      }
+      .dock .btn { width: 100%; padding: 16px; }
+      .panel { left: 0; right: 0; bottom: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Bwales Maritime and Defence Academy">
+        <img src="images/bmda-logo.png" alt="" width="64" height="64" />
+        <span class="name"><span class="name-full">Bwales Maritime<br />&amp; Defence Academy</span><span class="name-short">BMDA</span></span>
+      </a>
+      <nav>
+        <a href="#academy">About</a>
+        <a href="#courses">Courses</a>
+      </nav>
+      <div class="bar-end">
+        <button class="btn" type="button" data-open>Enquire</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <h1>One preparation. A lifetime of command.</h1>
+        <p class="support">After class 10, SPI and GSPI. After class 12, NDA, the Naval Academy, and the Merchant Navy.</p>
+        <a class="btn link" href="#courses">Know about the exams</a>
+        <div class="facts">
+          <p><strong>20 Feb 2027</strong><span>SPI form closes</span></p>
+          <p><strong>4 Apr 2027</strong><span>SPI written exam</span></p>
+          <p><strong>11 Apr 2027</strong><span>NDA-I written exam</span></p>
+        </div>
+      </div>
+
+      <div class="slider" aria-roledescription="carousel" aria-label="Academy photographs">
+        <figure class="slide active">
+          <img src="images/slide-academy.jpg" alt="The academy building on a quiet street" />
+          <figcaption><small>The academy</small>Where classes are held</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="images/slide-classroom.jpg" alt="Students in a classroom during a lesson" />
+          <figcaption><small>A class</small>How a course looks in the room</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="images/slide-owner.jpg" alt="Sample portrait of the academy owner" />
+          <figcaption><small>The owner</small>Sample portrait, not a real person</figcaption>
+        </figure>
+        <div class="slider-ui">
+          <button type="button" data-prev aria-label="Previous photograph">‹</button>
+          <button type="button" data-next aria-label="Next photograph">›</button>
+        </div>
+        <div class="dots" role="tablist">
+          <button type="button" aria-label="Academy" aria-current="true"></button>
+          <button type="button" aria-label="Class"></button>
+          <button type="button" aria-label="Owner"></button>
+        </div>
+      </div>
+    </div>
+
+    <section id="academy">
+      <p class="label">The academy</p>
+      <p class="measure">Bwales Maritime &amp; Defence Academy helps students and parents in Chhatrapati Sambhajinagar check the class, the date of birth, and the subjects, then finish the form before the deadline. These facts were checked on 8 December 2026. This is not a government notice, and a place is not guaranteed. The photographs are samples.</p>
+    </section>
+
+    <section id="courses">
+      <p class="label">Exams</p>
+      <p class="measure">The amount on each card is the exam’s own fee, not the academy’s fee.</p>
+      <div class="course-grid">
+        <article class="course">
+          <h3>SPI / GSPI</h3>
+          <dl class="facts-mini">
+            <div><dt>Who can join</dt><dd>After class 10</dd></div>
+            <div><dt>Written exam</dt><dd>4 April 2027</dd></div>
+            <div><dt>Apply by</dt><dd>20 February 2027</dd></div>
+            <div><dt>Exam fee</dt><dd>₹450 + processing</dd></div>
+          </dl>
+          <p>Two years at the institute: science, physical training, and preparation for the NDA written exam and the SSB. Boys at Chhatrapati Sambhajinagar. Girls at Nashik.</p>
+          <button class="btn" type="button" data-open data-course="SPI / GSPI">Enquire</button>
+        </article>
+        <article class="course">
+          <h3>NDA / Naval Academy</h3>
+          <dl class="facts-mini">
+            <div><dt>Who can join</dt><dd>After class 12</dd></div>
+            <div><dt>Written exam</dt><dd>11 April 2027</dd></div>
+            <div><dt>Apply by</dt><dd>22 December 2026, 6 pm</dd></div>
+            <div><dt>Exam fee</dt><dd>₹100</dd></div>
+          </dl>
+          <p>NDA-I 2027. Mathematics 300 marks and the General Ability Test 600 marks, then the SSB. Army and Navy need class 12. Air Force and the Naval Academy need physics, chemistry, and mathematics.</p>
+          <button class="btn" type="button" data-open data-course="NDA / Naval Academy">Enquire</button>
+        </article>
+        <article class="course">
+          <h3>Merchant Navy</h3>
+          <dl class="facts-mini">
+            <div><dt>Who can join</dt><dd>After class 12, PCM</dd></div>
+            <div><dt>Written exam</dt><dd>May 2027, estimate</dd></div>
+            <div><dt>Apply by</dt><dd>Feb–Apr 2027, estimate</dd></div>
+            <div><dt>Exam fee</dt><dd>On the IMU notice</dd></div>
+          </dl>
+          <p>IMU-CET. Marine engineering, nautical science, or naval architecture. Class 12 with physics, chemistry, and mathematics, at least 60 percent.</p>
+          <button class="btn" type="button" data-open data-course="Merchant Navy">Enquire</button>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">The path</p>
+      <p class="measure" style="font-size: 28px; font-weight: 700; line-height: 1.3;">Class 10, then SPI. Class 11 and 12 with NDA preparation. Then the written exam, the SSB, and the medical.</p>
+    </section>
+
+    <section>
+      <p class="label">How enquiry works</p>
+      <div class="steps">
+        <p><span>1</span><br />Send your details</p>
+        <p><span>2</span><br />We check age and subjects</p>
+        <p><span>3</span><br />You apply before the date</p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <p class="label">Questions</p>
+      <details open>
+        <summary>Who can join?</summary>
+        <p>After class 10, SPI and GSPI. After class 12, NDA, the Naval Academy, and the Merchant Navy. The subject stream decides which of the class-12 paths fit.</p>
+      </details>
+      <details>
+        <summary>What does the fee cover?</summary>
+        <p>The amount on each card is the exam’s own application fee. The academy’s fee is discussed when we call. It is not printed here.</p>
+      </details>
+      <details>
+        <summary>Does this guarantee a seat?</summary>
+        <p>No. BMDA helps with the form. The hall ticket and the result come from the exam authority.</p>
+      </details>
+      <details>
+        <summary>Where are you?</summary>
+        <p>Chhatrapati Sambhajinagar, Maharashtra.</p>
+      </details>
+      <details>
+        <summary>When will someone call?</summary>
+        <p>The next working day.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>Chhatrapati Sambhajinagar</span>
+      <span>Facts checked 8 December 2026</span>
+      <button class="btn" type="button" data-open>Enquire</button>
+    </footer>
+  </main>
+
+  <div class="dock"><button class="btn" type="button" data-open>Enquire</button></div>
+
+  <div class="scrim" hidden data-close></div>
+  <aside class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="enquire-title">
+    <header>
+      <h2 id="enquire-title">Enquire</h2>
+      <button class="x" type="button" data-close aria-label="Close">×</button>
+    </header>
+    <form id="enquire">
+      <div data-screen="1">
+        <label>Name<input name="name" autocomplete="name" required /></label>
+        <label>Mobile<input name="phone" inputmode="tel" autocomplete="tel" required /></label>
+        <label>Course
+          <select name="course">
+            <option>SPI / GSPI</option>
+            <option>NDA / Naval Academy</option>
+            <option>Merchant Navy</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <p class="err" data-err="1"></p>
+        <button class="btn" type="button" id="continue">Continue</button>
+      </div>
+      <div data-screen="2" hidden>
+        <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+        <label>Note, optional<textarea name="message" maxlength="1000"></textarea></label>
+        <p class="purpose">The academy uses these details to reply to this enquiry.</p>
+        <p class="err" data-err="2"></p>
+        <button class="btn" type="submit">Send</button>
+        <button class="back" type="button" id="back">Back</button>
+      </div>
+      <p class="step-no" id="step-no">1 of 2</p>
+    </form>
+  </aside>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = [...document.querySelectorAll(".dots button")];
+    let index = 0;
+    let timer;
+
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+    function play() {
+      clearInterval(timer);
+      timer = setInterval(() => show(index + 1), 5000);
+    }
+    const slider = document.querySelector(".slider");
+    document.querySelector("[data-next]").onclick = () => { show(index + 1); play(); };
+    document.querySelector("[data-prev]").onclick = () => { show(index - 1); play(); };
+    dots.forEach((dot, i) => { dot.onclick = () => { show(i); play(); }; });
+    slider.addEventListener("mouseenter", () => clearInterval(timer));
+    slider.addEventListener("mouseleave", play);
+    play();
+
+    const panel = document.querySelector(".panel");
+    const scrim = document.querySelector(".scrim");
+    const form = document.getElementById("enquire");
+    const screen1 = form.querySelector('[data-screen="1"]');
+    const screen2 = form.querySelector('[data-screen="2"]');
+    const stepNo = document.getElementById("step-no");
+
+    function openPanel(course) {
+      panel.hidden = false;
+      scrim.hidden = false;
+      if (course) form.course.value = course;
+      form.name.focus();
+    }
+    function closePanel() {
+      panel.hidden = true;
+      scrim.hidden = true;
+    }
+    document.querySelectorAll("[data-open]").forEach((button) => {
+      button.addEventListener("click", () => openPanel(button.dataset.course));
+    });
+    document.querySelectorAll("[data-close]").forEach((button) => {
+      button.addEventListener("click", closePanel);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closePanel();
+    });
+
+    document.getElementById("continue").onclick = () => {
+      const err = form.querySelector('[data-err="1"]');
+      if (!form.name.value.trim() || form.name.value.trim().length < 2) {
+        err.textContent = "Enter your name.";
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(form.phone.value.replace(/\s/g, ""))) {
+        err.textContent = "Enter a 10-digit mobile number.";
+        return;
+      }
+      err.textContent = "";
+      screen1.hidden = true;
+      screen2.hidden = false;
+      stepNo.textContent = "2 of 2";
+      form.email.focus();
+    };
+    document.getElementById("back").onclick = () => {
+      screen2.hidden = true;
+      screen1.hidden = false;
+      stepNo.textContent = "1 of 2";
+    };
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      const err = form.querySelector('[data-err="2"]');
+      if (!form.email.checkValidity()) {
+        err.textContent = "Enter an email address.";
+        return;
+      }
+      screen2.innerHTML = "<p>Received. This is a sample page, so nothing was sent. Staff would call the next working day.</p>";
+      stepNo.hidden = true;
+    };
+  </script>
+</body>
+</html>

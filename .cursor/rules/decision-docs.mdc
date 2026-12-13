@@ -1,0 +1,29 @@
+---
+description: When a product, design, or technical decision changes, update every document that states it in the same pass.
+alwaysApply: true
+---
+
+# Decisions stay in the documents
+
+A decision is not done until every document that states it says the same thing. Do this in the same change as the decision. Do not leave it for a follow-up.
+
+## Documents
+
+| Decision kind | Update |
+| --- | --- |
+| Product scope, phases, who can do what | [docs/PRD.md](docs/PRD.md) and the phase doc, currently [docs/phase-1.md](docs/phase-1.md) |
+| Colour, type, layout, what the page includes | [docs/design-system.md](docs/design-system.md) |
+| Pages, components, server actions the UI calls | [docs/frontend.md](docs/frontend.md) |
+| Schema, validation, auth, hosting, environment | [docs/backend.md](docs/backend.md) |
+| Build sequence | The defence-academy plan file, if it still describes the old decision |
+
+If a sentence in any of these contradicts the new decision, rewrite that sentence. A new phase doc follows the same rule.
+
+## How to apply it
+
+1. Name the decision in one sentence.
+2. Search `docs/` for the old statement.
+3. Update each match, including tables, schemas, and acceptance lines.
+4. Leave a document unchanged only when it never stated the decision.
+
+Example: moving the database from Supabase to Neon means the phase doc, the PRD, the backend doc, and the plan all name Neon. The design doc stays as it is, because it never chose a database.
