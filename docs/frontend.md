@@ -56,14 +56,8 @@ app/
     facilities/page.tsx
     gallery/page.tsx
     videos/page.tsx
+    privacy-policy/page.tsx  BMDA Privacy Policy (Effective Date: 15 December 2026)
   globals.css                token values for the active direction
-  admin/
-    layout.tsx               session gate, admin frame
-    login/page.tsx
-    enquiries/page.tsx
-    courses/page.tsx
-    courses/[id]/page.tsx
-    academy/page.tsx
 components/
   site-header.tsx
   hero.tsx
@@ -77,23 +71,20 @@ components/
   enquiry-steps.tsx
   questions.tsx
   site-footer.tsx
-  enquiry-panel.tsx          client
-  admin-frame.tsx
+  enquiry-panel.tsx          client, validates details and opens WhatsApp (+91 87666 43012)
 lib/
-  content.ts                 reads for the public page
+  content.ts                 reads static guide copy for the public page
+  guide-copy.ts              academy profile, courses, and FAQ copy
   exams.ts                   exam guide checked on 8 December 2026
   facilities.ts              pamphlet facilities, campus, phone
   gallery.ts                 captioned photographs
   videos.ts                  films, empty until a file is added
-  validations/enquiry.ts     Zod schema shared by panel and action
+  validations/enquiry.ts     Zod schema and WhatsApp URL builder shared by panel and action
   actions/
     submit-enquiry.ts
-    admin-enquiries.ts
-    admin-courses.ts
-    admin-academy.ts
 ```
 
-`lib/db.ts`, `lib/auth.ts`, and `drizzle/` stay the server modules from [docs/phase-1.md](phase-1.md). Client components do not import them.
+Database configuration, `/admin/*`, and `/api/auth/*` routes are removed for now and deferred to the next phase.
 
 ## 2. Aligning with the design
 
@@ -146,9 +137,9 @@ The public page alternates full-bleed command and light bands in this order:
 8. `results` — up to three quote cards with a gold top border.
 9. `how-it-works` — three numbered steps (`01`–`03`) in a row from `720px`, plus a button opening the enquiry panel.
 10. `questions` — five accordion items.
-11. `footer` — deep-navy footer with BMDA crest, address, phone, email, city, and links to Exams, Facilities, Gallery, Videos, About, and Courses. No Enquire control.
+11. `footer` — deep-navy footer with BMDA crest, address, phone, email, links to Exams, Facilities, Gallery, Videos, About, and Courses, and a Privacy Policy link in the bottom bar. No Enquire control.
 
-`/exams`, `/facilities`, `/gallery`, and `/videos` each open with a matching full-bleed deep-navy header band followed by their structured content.
+`/exams`, `/facilities`, `/gallery`, `/videos`, and `/privacy-policy` each open with a matching full-bleed deep-navy header band followed by their structured content.
 
 Direction B or C, when chosen, changes this file and `course-list.tsx` only:
 
@@ -220,7 +211,7 @@ Called once, when the visitor presses Send.
 | `consent` | Must be true. The server stores the time |
 | `turnstileToken` | Required. Verified with the secret key before the row is written |
 
-On success the action writes the enquiry, stores the course name as it was at that moment, emails staff, and returns `{ ok: true, data: { status: "received" } }`. The panel then shows the success line. If the email send fails, the row stays and the visitor still sees success.
+On success the panel validates all fields with `enquiryDetailsSchema`, formats the enquiry using `buildWhatsAppEnquiryUrl`, and opens `https://wa.me/918766643012?text=...` synchronously on click while `submitEnquiry` returns `{ ok: true, data: { status: "received", whatsappUrl } }` without requiring a database in the current phase. The done screen also displays a direct `Open WhatsApp` link for `+91 87666 43012` as a popup-safe fallback. Database persistence and email notifications remain deferred to the next phase.
 
 On failure the panel stays open. `invalid` plus `field` returns the visitor to the screen that holds that field. `rate_limited` and a failed Turnstile check both return the generic try-again message. Limits are 3 submissions per phone per hour and 10 per IP hash per hour.
 

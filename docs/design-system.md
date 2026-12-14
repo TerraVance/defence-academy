@@ -6,7 +6,7 @@
 | --- | --- |
 | Status | The BMDA brand is the build theme. Directions A, B, and C stay below as earlier studies and are unused |
 | Applies to | The public page, the enquiry panel, and the admin |
-| Product shape | A home page, plus exams, facilities, gallery, and videos, and `/admin`. See [docs/phase-1.md](phase-1.md) |
+| Product shape | A home page, plus exams, facilities, gallery, videos, and privacy policy, and `/admin`. See [docs/phase-1.md](phase-1.md) |
 
 The site is built in the BMDA brand: the crest in [product/BMDA Logo.png](../product/BMDA%20Logo.png) and the colours in [product/BMDA Brand Color Palette Guide.png](../product/BMDA%20Brand%20Color%20Palette%20Guide.png). Directions A, B, and C are earlier studies kept in this file. They are not mixed into the brand.
 
@@ -63,11 +63,12 @@ Phone                          Wide screen
 | Facilities | One page, `/facilities`. Deep-navy header, the six illustrated pamphlet pillars, and the campus building card with address and phone. |
 | Gallery | One page, `/gallery`. Real BMDA archive photographs of the Independence Day parade, tri-service cadets, flag ceremony, campus, and sports. |
 | Videos | One page, `/videos`. A film with controls when a file exists; otherwise the BMDA parade still and a link to `/gallery`. |
+| Privacy Policy | One page, `/privacy-policy`. Deep-navy header and structured policy document covering admission enquiry data collection, communication consent, sharing, retention, and contact information. |
 | Faculty | Two-column cards from `720px`: role, name, and one line of credential. |
 | Results | Up to three quote cards with a gold top rule: quote, student name, and exam. No star ratings. |
 | How enquiry works | Three numbered steps (`01`–`03`) in a row from `720px` with an action to open the enquiry panel. |
 | Questions | Five accordion items with `+`/`−` toggle indicators. |
-| Footer | Deep-navy (`#07193A`) footer with gold top rule, BMDA crest, motto, campus address, phone, email, and links to Exams, Facilities, Gallery, Videos, About, and Courses. No Enquire control. |
+| Footer | Deep-navy (`#07193A`) footer with gold top rule, BMDA crest, motto, campus address, phone, email, links to Exams, Facilities, Gallery, Videos, About, and Courses, and a Privacy Policy link in the bottom bar. No Enquire control. |
 | Enquiry panel | Fixed. Bottom edge on a phone, bottom-right on a wide screen. Two screens, then success. Screen one is name, mobile, and course. Screen two is email, an optional note, the purpose line, and Send. |
 | Admin | Same tokens as the public page, used densely with `Source Sans 3`. No hero. Left navigation: Enquiries, Courses, Academy. Sign-in is a single panel in the centre. |
 

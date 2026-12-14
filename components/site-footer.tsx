@@ -83,7 +83,15 @@ export function SiteFooter({ phone, email, city }: { phone: string; email: strin
           <p>
             BMDA is a private training and counselling academy, not an official government or UPSC/SPI exam authority.
           </p>
-          <p>Chhatrapati Sambhajinagar · Maharashtra</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              className="text-sm font-semibold text-[#D8E4F8] underline underline-offset-4 hover:text-gold"
+              href="/privacy-policy"
+            >
+              Privacy Policy
+            </Link>
+            <span>Chhatrapati Sambhajinagar · Maharashtra</span>
+          </div>
         </div>
       </div>
     </footer>

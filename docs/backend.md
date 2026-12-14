@@ -175,7 +175,11 @@ Better Auth creates its own user and session tables. This phase adds no role col
 
 This function is called from the server component only. It is not a server action, so the visitor’s browser cannot invoke it with a forged body.
 
-### `submitEnquiry`
+### `submitEnquiry` (Current Phase: Direct WhatsApp Only)
+
+Database configuration (`lib/db.ts`, `drizzle/`, `drizzle.config.ts`, `docker-compose.yml`), Better Auth (`/api/auth/*`, `lib/auth.ts`), and `/admin/*` routes are removed for now. `getHomePage()` in `lib/content.ts` reads directly from `lib/guide-copy.ts`, and `submitEnquiry` validates the enquiry with `enquiryDetailsSchema` (plus optional Turnstile verification when both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are configured) and returns `{ ok: true, data: { status: "received", whatsappUrl } }` targeting `+91 87666 43012` (`https://wa.me/918766643012?text=...`). The database transaction spec below is kept as reference for the next phase.
+
+### `submitEnquiry` (Phase 2 Database Spec)
 
 Order is the security property. Bot checks and validation happen before a transaction. The transaction is short. Email happens after commit.
 

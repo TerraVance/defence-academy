@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSlider } from "@/components/hero-slider";
-import type { ProofFact } from "@/drizzle/schema";
+import type { ProofFact } from "@/lib/guide-copy";
 import { campus } from "@/lib/facilities";
 
 export function Hero({

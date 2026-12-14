@@ -52,14 +52,40 @@ export const enquiryScreen1Schema = z.object({
   courseId: courseIdSchema,
 });
 
-export const enquirySchema = enquiryScreen1Schema.extend({
+export const WHATSAPP_ENQUIRY_NUMBER = "918766643012";
+
+export const enquiryDetailsSchema = enquiryScreen1Schema.extend({
   email: emailSchema,
   message: messageSchema,
+});
+
+export const enquirySchema = enquiryDetailsSchema.extend({
   consent: z.literal(true, { error: "Send is how you agree to the reply." }),
   turnstileToken: z.string().min(1, { error: "Please try again in a little while." }),
 });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;
+
+export function buildWhatsAppEnquiryUrl(input: {
+  name: string;
+  phone: string;
+  courseLabel: string;
+  email: string;
+  message: string;
+}): string {
+  const lines = [
+    "New Academy Enquiry (BMDA)",
+    "",
+    `Name: ${input.name}`,
+    `Mobile: +91 ${input.phone}`,
+    `Course: ${input.courseLabel}`,
+    `Email: ${input.email}`,
+  ];
+  if (input.message) {
+    lines.push(`Note: ${input.message}`);
+  }
+  return `https://wa.me/${WHATSAPP_ENQUIRY_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export function firstIssue(error: z.ZodError): { field?: string; message: string } {
   const issue = error.issues[0];

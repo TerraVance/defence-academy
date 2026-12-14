@@ -1,8 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { submitEnquiry } from "@/lib/actions/submit-enquiry";
-import { enquiryScreen1Schema, firstIssue } from "@/lib/validations/enquiry";
+import {
+  buildWhatsAppEnquiryUrl,
+  enquiryDetailsSchema,
+  enquiryScreen1Schema,
+  firstIssue,
+} from "@/lib/validations/enquiry";
 
 type CourseOption = { id: string; name: string };
 type OpenEnquiry = (courseId: string | undefined, opener: HTMLElement) => void;
@@ -70,12 +76,17 @@ export function EnquiryRoot({
   const [field, setField] = useState("");
   const [pending, setPending] = useState(false);
   const [token, setToken] = useState("");
+  const [turnstileFailed, setTurnstileFailed] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   function openPanel(nextCourseId: string | undefined, opener: HTMLElement) {
     openerRef.current = opener;
     setCourseId(nextCourseId ?? "unsure");
     setError("");
     setField("");
+    setToken("");
+    setTurnstileFailed(false);
+    setWhatsappUrl("");
     setScreen(1);
     setOpen(true);
   }
@@ -89,10 +100,10 @@ export function EnquiryRoot({
     if (!open || !panelRef.current) return;
     const root = panelRef.current;
     const items = () =>
-      [...root.querySelectorAll<HTMLElement>("button, input, select, textarea")].filter(
+      [...root.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea")].filter(
         (element) => !element.hasAttribute("disabled"),
       );
-    root.querySelector<HTMLElement>("input, select, textarea")?.focus();
+    root.querySelector<HTMLElement>("input, select, textarea, a[href]")?.focus();
 
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -138,6 +149,9 @@ export function EnquiryRoot({
       script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
       script.async = true;
       script.onload = render;
+      script.onerror = () => {
+        if (!cancelled) setTurnstileFailed(true);
+      };
       document.head.appendChild(script);
     }
     return () => {
@@ -161,26 +175,47 @@ export function EnquiryRoot({
     setScreen(2);
   }
 
-  async function send() {
-    setPending(true);
+  function send() {
     setError("");
-    const result = await submitEnquiry({
+    setField("");
+    const parsed = enquiryDetailsSchema.safeParse({
       name,
       phone,
       courseId,
       email,
       message,
-      consent: true,
-      turnstileToken: token,
     });
-    setPending(false);
-    if (result.ok) {
-      setScreen("done");
+    if (!parsed.success) {
+      const issue = firstIssue(parsed.error);
+      setField(issue.field ?? "");
+      setError(issue.message);
+      if (issue.field === "name" || issue.field === "phone" || issue.field === "courseId") setScreen(1);
       return;
     }
-    setField(result.field ?? "");
-    setError(result.message);
-    if (result.field === "name" || result.field === "phone" || result.field === "courseId") setScreen(1);
+
+    setPending(true);
+    const courseLabel =
+      parsed.data.courseId === "unsure"
+        ? "Not sure yet"
+        : (courses.find((course) => course.id === parsed.data.courseId)?.name ?? "Selected course");
+
+    const url = buildWhatsAppEnquiryUrl({
+      name: parsed.data.name,
+      phone: parsed.data.phone,
+      courseLabel,
+      email: parsed.data.email,
+      message: parsed.data.message,
+    });
+
+    window.open(url, "_blank", "noopener,noreferrer");
+    setWhatsappUrl(url);
+    setScreen("done");
+    setPending(false);
+
+    void submitEnquiry({
+      ...parsed.data,
+      turnstileToken: token,
+    });
   }
 
   return (
@@ -205,7 +240,32 @@ export function EnquiryRoot({
         </div>
 
         {screen === "done" ? (
-          <p className="mt-4">Received. Staff will call on the next working day.</p>
+          <div className="mt-4 space-y-3">
+            <p>
+              WhatsApp is opening with your details for <strong>+91 87666 43012</strong>. Tap Send in WhatsApp to complete your enquiry.
+            </p>
+            {whatsappUrl ? (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block w-full border border-navy bg-navy px-4 py-2.5 text-center font-bold text-white no-underline transition-colors hover:bg-blue"
+              >
+                Open WhatsApp
+              </a>
+            ) : null}
+            <button
+              type="button"
+              className="btn-link"
+              onClick={() => {
+                setScreen(1);
+                setError("");
+                setField("");
+              }}
+            >
+              Edit details
+            </button>
+          </div>
         ) : null}
 
         {screen === 1 ? (
@@ -249,10 +309,21 @@ export function EnquiryRoot({
               Note, optional
               <textarea className={`${fieldClass} min-h-[72px]`} value={message} onChange={(event) => setMessage(event.target.value)} />
             </label>
-            <p className="mt-3 text-[15px] text-soft">The academy uses these details to reply to this enquiry.</p>
-            <div ref={turnstileRef} className="mt-3" />
+            <p className="mt-3 text-[15px] text-soft">
+              Sending opens WhatsApp (+91 87666 43012) with these details pre-filled.{" "}
+              <Link className="btn-link" href="/privacy-policy" onClick={() => setOpen(false)}>
+                Privacy Policy
+              </Link>
+              .
+            </p>
+            {turnstileSiteKey ? <div ref={turnstileRef} className="mt-3" /> : null}
             {error ? <p className="mt-2 text-danger">{error}</p> : null}
-            <button type="button" className="btn-gold mt-4 w-full" disabled={pending || !token} onClick={send}>
+            <button
+              type="button"
+              className="btn-gold mt-4 w-full"
+              disabled={pending || (Boolean(turnstileSiteKey) && !turnstileFailed && !token)}
+              onClick={send}
+            >
               {pending ? "Sending" : "Send"}
             </button>
             <button type="button" className="btn-link mt-2.5" onClick={() => setScreen(1)}>

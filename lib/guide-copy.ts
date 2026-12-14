@@ -1,3 +1,5 @@
+export type ProofFact = { label: string; value: string };
+
 export const guideProfile = {
   heroTitle: "One preparation. A lifetime of command.",
   heroSubtitle:
@@ -20,6 +22,7 @@ export const guideProfile = {
 
 export const guideCourses = [
   {
+    id: "00000000-0000-4000-8000-000000000001",
     name: "SPI / GSPI",
     eligibility: "After class 10",
     duration: "4 April 2027",
@@ -30,6 +33,7 @@ export const guideCourses = [
     sortOrder: 1,
   },
   {
+    id: "00000000-0000-4000-8000-000000000002",
     name: "NDA / Naval Academy",
     eligibility: "After class 12",
     duration: "11 April 2027",
@@ -40,6 +44,7 @@ export const guideCourses = [
     sortOrder: 2,
   },
   {
+    id: "00000000-0000-4000-8000-000000000003",
     name: "Merchant Navy",
     eligibility: "After class 12, PCM",
     duration: "May 2027, estimate",
@@ -53,24 +58,29 @@ export const guideCourses = [
 
 export const guideFaqs = [
   {
+    id: "00000000-0000-4000-8000-000000000101",
     question: "Who can join?",
     answer:
       "After class 10, SPI and GSPI. After class 12, NDA, the Naval Academy, and the Merchant Navy. The subject stream decides which of the class-12 paths fit.",
   },
   {
+    id: "00000000-0000-4000-8000-000000000102",
     question: "What does the fee cover?",
     answer:
       "The amount on each card is the exam’s own application fee. The academy’s fee is discussed when we call. It is not printed here.",
   },
   {
+    id: "00000000-0000-4000-8000-000000000103",
     question: "Does this guarantee a seat?",
     answer: "No. BMDA helps with the form. The hall ticket and the result come from the exam authority.",
   },
   {
+    id: "00000000-0000-4000-8000-000000000104",
     question: "Where are you?",
     answer: "Chhatrapati Sambhajinagar, Maharashtra.",
   },
   {
+    id: "00000000-0000-4000-8000-000000000105",
     question: "When will someone call?",
     answer: "The next working day.",
   },

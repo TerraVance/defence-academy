@@ -40,7 +40,7 @@ This phase stores content and form rows. It does not include student login, paym
 
 ## 2. What the visitor sees
 
-The home page is `/`. Exams, facilities, the gallery, and videos are their own pages: `/exams`, `/facilities`, `/gallery`, and `/videos`. The header links reach them. About and Courses still scroll on the home page. The layout is designed for a phone first, then a wide screen.
+The home page is `/`. Exams, facilities, the gallery, videos, and the privacy policy are their own pages: `/exams`, `/facilities`, `/gallery`, `/videos`, and `/privacy-policy`. The header links reach the program and media pages, and the footer (plus the enquiry panel) links to `/privacy-policy`. About and Courses still scroll on the home page. The layout is designed for a phone first, then a wide screen.
 
 | Section | What it shows |
 | --- | --- |
@@ -52,11 +52,12 @@ The home page is `/`. Exams, facilities, the gallery, and videos are their own p
 | Results | Up to three lines: student name, exam, and one sentence |
 | How enquiry works | Three short steps: send details, the academy checks age and subjects, the student applies before the date |
 | Questions | Five short answers: who can join, what the fee on the card is, that a seat is not guaranteed, where the academy is, and when staff call back |
-| Footer | Phone, email, city, and text links to Exams, Facilities, Gallery, and Videos. The header is the only Enquire control |
+| Footer | Phone, email, city, text links to Exams, Facilities, Gallery, and Videos, and a Privacy Policy link. The header is the only Enquire control |
 | Exams | `/exams`. The full reading of the guides checked on 8 December 2026: SPI / GSPI, NDA / Naval Academy, CME / Army TES, AFMC, ICAR, NEST / NISER, and the Merchant Navy. Each section says who can join, the dates, the fee, the paper, and what happens next. A date the guide marked as an estimate stays marked that way. This is not a government notice |
 | Facilities | `/facilities`. Hostel and accommodation, physical fitness and SSB preparation, regular tests, faculty, and career guidance, as named on the admissions pamphlet, plus the campus address and the pamphlet phone |
 | Gallery | `/gallery`. The academy, a class, and the owner. A sample picture is labelled as a sample |
 | Videos | `/videos`. A film plays when the academy has added a file. Until then the page says so and points at the gallery |
+| Privacy Policy | `/privacy-policy`. BMDA Privacy Policy covering admission enquiry forms, communication consent, sharing, retention, choices, and contact information |
 
 There is no separate enquiry page in this phase. The short course cards stay on the home page. The long exam reading is `/exams`. The enquiry panel is available from every public page.
 

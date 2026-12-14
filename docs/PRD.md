@@ -90,10 +90,11 @@ Required sections, in this order:
 - Up to three results: student name, exam, one sentence.
 - How enquiry works, in three steps.
 - Five questions: who can join, what the fee on the card is, that a seat is not guaranteed, where the academy is, and when staff call back.
-- Footer with phone, email, and city. The header is the only Enquire control on this page.
+- Footer with phone, email, city, and a link to `/privacy-policy`. The header is the only Enquire control on this page.
 - An exam page at `/exams` with the full reading of the guides checked on 8 December 2026: SPI / GSPI, NDA / Naval Academy, CME / Army TES, AFMC, ICAR, NEST / NISER, and the Merchant Navy.
 - A facilities page from the admissions pamphlet: hostel and accommodation, physical fitness and SSB preparation, regular tests, faculty, and career guidance, plus the campus address.
 - A gallery page of captioned photographs, and a videos page that plays a film only when the academy has added a file.
+- A privacy policy page at `/privacy-policy` covering admission enquiry data collection, phone/WhatsApp communication consent, sharing, retention, user choices, and academy contact details.
 
 ### 7.2 Enquiry and other forms
 
